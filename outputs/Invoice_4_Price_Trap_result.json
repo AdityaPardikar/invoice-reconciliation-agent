@@ -1,0 +1,134 @@
+{
+  "invoice_id": "GPS-8842",
+  "processing_timestamp": "2026-01-30T16:49:43.714064Z",
+  "processing_duration_seconds": 153.42,
+  "document_info": {
+    "filename": "Invoice_4_Price_Trap.pdf",
+    "file_size_kb": 3.0,
+    "page_count": 1,
+    "document_quality": "unknown"
+  },
+  "processing_results": {
+    "extraction_confidence": 0.66,
+    "document_quality": "acceptable",
+    "extracted_data": {
+      "invoice_number": "GPS-8842",
+      "invoice_date": "2024-01-25",
+      "supplier_name": "Global Pharma Supply Co.",
+      "supplier_address": null,
+      "supplier_vat": null,
+      "po_reference": "PO-2024-004",
+      "payment_terms": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "item_code": "GPS-A101",
+          "description": "Ibuprofen BP 200mg",
+          "quantity": 100.0,
+          "unit": "units",
+          "unit_price": 88.0,
+          "line_total": 8800.0,
+          "extraction_confidence": 1.0
+        },
+        {
+          "item_code": "GPS-E045",
+          "description": "Povidone K30 USP",
+          "quantity": 75.0,
+          "unit": "units",
+          "unit_price": 22.0,
+          "line_total": 1650.0,
+          "extraction_confidence": 1.0
+        },
+        {
+          "item_code": "GPS-E067",
+          "description": "Sodium Starch Glycolate",
+          "quantity": 40.0,
+          "unit": "units",
+          "unit_price": 19.5,
+          "line_total": 780.0,
+          "extraction_confidence": 1.0
+        }
+      ],
+      "subtotal": 11230.0,
+      "vat_rate": null,
+      "vat_amount": null,
+      "total": 11230.0
+    },
+    "matching_results": {
+      "po_match_confidence": 0.99,
+      "matched_po": "PO-2024-004",
+      "match_method": "exact_po_reference",
+      "supplier_match": true,
+      "date_variance_days": 7,
+      "line_items_matched": 3,
+      "line_items_total": 3,
+      "match_rate": 1.0,
+      "alternative_matches": []
+    },
+    "discrepancies": [
+      {
+        "type": "price_mismatch",
+        "severity": "high",
+        "field": "unit_price",
+        "invoice_value": "88.0",
+        "po_value": "80.0",
+        "variance_percentage": 10.0,
+        "details": "Line item 'Ibuprofen BP 200mg': Invoice price \u00a388.00 vs PO price \u00a380.00 (10.0% increase)",
+        "recommended_action": "flag_for_review",
+        "confidence": 0.99,
+        "line_item_index": 0
+      },
+      {
+        "type": "total_variance",
+        "severity": "medium",
+        "field": "total",
+        "invoice_value": "11230.0",
+        "po_value": "13176.0",
+        "variance_percentage": 2.28,
+        "details": "Invoice total \u00a311230.00 differs from PO total \u00a313176.00 by \u00a3300.00 (2.3%)",
+        "recommended_action": "flag_for_review",
+        "confidence": 0.95,
+        "line_item_index": null
+      }
+    ],
+    "total_variance": {
+      "amount": 300.0,
+      "percentage": 2.28,
+      "within_tolerance": false
+    },
+    "recommended_action": "flag_for_review",
+    "risk_level": "medium",
+    "confidence": 0.7,
+    "agent_reasoning": "Invoice GPS-8842 from Global Pharma Supply Co. for \u00a311230.00 processed with 66% confidence. Matched to PO-2024-004 via exact_po_reference (99% confidence). 2 discrepancy(ies) detected: price mismatch, total variance. System recommends flag for review: Low extraction confidence (66%)."
+  },
+  "agent_execution_trace": {
+    "document_intelligence_agent": {
+      "duration_ms": 121094,
+      "confidence": 0.66,
+      "status": "fallback",
+      "document_info": {
+        "filename": "Invoice_4_Price_Trap.pdf",
+        "file_size_kb": 3.0,
+        "page_count": 1,
+        "document_quality": "unknown"
+      },
+      "method": "regex_fallback"
+    },
+    "matching_agent": {
+      "duration_ms": 8,
+      "confidence": 0.99,
+      "status": "success"
+    },
+    "discrepancy_detection_agent": {
+      "duration_ms": 0,
+      "confidence": 0.95,
+      "status": "success",
+      "discrepancies_found": 2
+    },
+    "resolution_recommendation_agent": {
+      "duration_ms": 31201,
+      "confidence": 0.7,
+      "status": "success"
+    }
+  }
+}

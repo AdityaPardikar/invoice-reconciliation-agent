@@ -1,0 +1,118 @@
+{
+  "invoice_id": "INV-2024-1001",
+  "processing_timestamp": "2026-01-30T16:46:24.223285Z",
+  "processing_duration_seconds": 153.21,
+  "document_info": {
+    "filename": "Invoice_1_Baseline.pdf",
+    "file_size_kb": 2.8,
+    "page_count": 1,
+    "document_quality": "unknown"
+  },
+  "processing_results": {
+    "extraction_confidence": 0.66,
+    "document_quality": "acceptable",
+    "extracted_data": {
+      "invoice_number": "INV-2024-1001",
+      "invoice_date": "2024-01-15",
+      "supplier_name": "PharmaChem Supplies Ltd",
+      "supplier_address": null,
+      "supplier_vat": null,
+      "po_reference": "PO-2024-001",
+      "payment_terms": null,
+      "currency": "GBP",
+      "line_items": [
+        {
+          "item_code": "API-001",
+          "description": "Paracetamol BP 500mg",
+          "quantity": 50.0,
+          "unit": "units",
+          "unit_price": 125.0,
+          "line_total": 6250.0,
+          "extraction_confidence": 1.0
+        },
+        {
+          "item_code": "EXC-023",
+          "description": "Microcrystalline Cellulose",
+          "quantity": 100.0,
+          "unit": "units",
+          "unit_price": 8.5,
+          "line_total": 850.0,
+          "extraction_confidence": 1.0
+        },
+        {
+          "item_code": "EXC-045",
+          "description": "Magnesium Stearate Ph Eur",
+          "quantity": 25.0,
+          "unit": "units",
+          "unit_price": 24.0,
+          "line_total": 600.0,
+          "extraction_confidence": 1.0
+        },
+        {
+          "item_code": "COL-012",
+          "description": "Titanium Dioxide E171",
+          "quantity": 15.0,
+          "unit": "units",
+          "unit_price": 18.5,
+          "line_total": 277.5,
+          "extraction_confidence": 1.0
+        }
+      ],
+      "subtotal": 7977.5,
+      "vat_rate": null,
+      "vat_amount": null,
+      "total": 7977.5
+    },
+    "matching_results": {
+      "po_match_confidence": 0.99,
+      "matched_po": "PO-2024-001",
+      "match_method": "exact_po_reference",
+      "supplier_match": true,
+      "date_variance_days": 5,
+      "line_items_matched": 4,
+      "line_items_total": 4,
+      "match_rate": 1.0,
+      "alternative_matches": []
+    },
+    "discrepancies": [],
+    "total_variance": {
+      "amount": 0.0,
+      "percentage": 0.0,
+      "within_tolerance": true
+    },
+    "recommended_action": "flag_for_review",
+    "risk_level": "medium",
+    "confidence": 0.74,
+    "agent_reasoning": "Invoice INV-2024-1001 from PharmaChem Supplies Ltd for \u00a37977.50 processed with 66% confidence. Matched to PO-2024-001 via exact_po_reference (99% confidence). No discrepancies detected. System recommends flag for review: Low extraction confidence (66%)."
+  },
+  "agent_execution_trace": {
+    "document_intelligence_agent": {
+      "duration_ms": 121196,
+      "confidence": 0.66,
+      "status": "fallback",
+      "document_info": {
+        "filename": "Invoice_1_Baseline.pdf",
+        "file_size_kb": 2.8,
+        "page_count": 1,
+        "document_quality": "unknown"
+      },
+      "method": "regex_fallback"
+    },
+    "matching_agent": {
+      "duration_ms": 12,
+      "confidence": 0.99,
+      "status": "success"
+    },
+    "discrepancy_detection_agent": {
+      "duration_ms": 0,
+      "confidence": 0.95,
+      "status": "success",
+      "discrepancies_found": 0
+    },
+    "resolution_recommendation_agent": {
+      "duration_ms": 30989,
+      "confidence": 0.74,
+      "status": "success"
+    }
+  }
+}
